@@ -2,7 +2,7 @@
 
 [English](README.md) · Українською
 
-[![CI](https://github.com/andrew-berezovskyi/EquipmentMonitoring/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-berezovskyi/EquipmentMonitoring/actions/workflows/ci.yml)
+[![CI](https://github.com/andrew-berezovskyi/Equipment-Monitoring/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-berezovskyi/Equipment-Monitoring/actions/workflows/ci.yml)
 
 EquipmentMonitoring — командний університетський проєкт для реєстрації обладнання, запису вимірювань, сповіщення про порушення порогів і планування технічного обслуговування. ASP.NET Core Web API використовує PostgreSQL під час роботи й надає Swagger UI для ознайомлення з HTTP-інтерфейсом.
 
@@ -31,8 +31,8 @@ EquipmentMonitoring — командний університетський пр
 Потрібні Git, Docker із Compose v2 і PowerShell для лабораторних сценаріїв. На Windows для лабораторної використовується Docker Desktop із WSL 2. Виконуйте команди з кореня репозиторію.
 
 ```powershell
-git clone https://github.com/andrew-berezovskyi/EquipmentMonitoring.git
-Set-Location .\EquipmentMonitoring
+git clone https://github.com/andrew-berezovskyi/Equipment-Monitoring.git
+Set-Location .\Equipment-Monitoring
 git switch master
 Copy-Item .env.example .env
 ```
@@ -116,14 +116,11 @@ docker compose -p equipment-check -f docker-compose.yaml -f docker-compose.prod.
 
 ## ЛР4 · Навчальний процес і контейнерний образ
 
-Це робота університетської команди `ta43-2026-team-1-kpi`. Завдання EPC-35 пройшло реєстрацію в Jira, реалізацію й тестування за допомогою Copilot, pull request, рев’ю, CI, ручне злиття, публікацію в GHCR і завершальний коментар у Jira. Початковий [репозиторій команди](https://github.com/ta43-2026-team-1-kpi/EquipmentMonitoring) перенаправляє сюди. Перебіг роботи зафіксовано у [PR №12](https://github.com/andrew-berezovskyi/EquipmentMonitoring/pull/12), [успішному запуску CI](https://github.com/andrew-berezovskyi/EquipmentMonitoring/actions/runs/47128118458) і [звіті ЛР4](docs/lab4-equipment-by-id.md).
+Для завдання EPC-35 університетська команда використовувала Jira, рев’ю коду, CI та командний пакет GHCR. Див. [PR №12](https://github.com/andrew-berezovskyi/Equipment-Monitoring/pull/12), [історичний запуск CI](https://github.com/andrew-berezovskyi/Equipment-Monitoring/actions/runs/47128118458) і [звіт ЛР4](docs/lab4-equipment-by-id.md).
 
-CI публікує перевірений образ у просторі команди після успішних перевірок для пушу в `master`. Для pull request виконуються перевірки без публікації образу.
+Пуші в `master` і pull requests запускають збірку, тести, сканування вразливостей і наскрізні перевірки. Публікацію можна окремо ввімкнути під час ручного запуску CI для `master` в особистому репозиторії. Єдина ціль — `ghcr.io/andrew-berezovskyi/equipment-monitoring`. Публікація потребує права на розповсюдження вмісту контейнера. Докладніше в [інструкції з особистого CI та публікації](docs/personal-ci.md).
 
-```powershell
-docker pull ghcr.io/ta43-2026-team-1-kpi/equipmentmonitoring:latest
-docker pull ghcr.io/ta43-2026-team-1-kpi/equipmentmonitoring:f4946b086b3a74970f95518c2eabee933d2c971d
-```
+[Ліцензія MIT](LICENSE.personal-ci.md) поширюється лише на нову інструкцію з особистого CI. Код і матеріали університетської команди зберігають чинні умови.
 
 ## Кінцеві точки API
 

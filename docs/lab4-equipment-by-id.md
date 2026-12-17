@@ -42,7 +42,7 @@ Job виконується лише для push у `master` після успі�
 
 Результат після merge (PR #12, merge SHA `f4946b086b3a74970f95518c2eabee933d2c971d`):
 - CI run 47128118458 завершився успішно, включно з `Publish image to GHCR`:
-  https://github.com/ta43-2026-team-1-kpi/EquipmentMonitoring/actions/runs/47128118458
+  https://github.com/andrew-berezovskyi/Equipment-Monitoring/actions/runs/47128118458
 - Образ `ghcr.io/ta43-2026-team-1-kpi/equipmentmonitoring`, теги `latest` і SHA коміту.
 - `docker pull` за тегом SHA виконано без авторизації; digest
   `sha256:30fde16ea27d0eb92bc7a8fa8c5ccffd8b1849c5231a3a66743b685dbfdbe619`
@@ -54,7 +54,7 @@ Job виконується лише для push у `master` після успі�
 
 - Jira та GitHub доступні через MCP-інтеграції IDE; токени й секрети в
   репозиторій, документацію чи PR не записуються.
-- PR #12: https://github.com/ta43-2026-team-1-kpi/EquipmentMonitoring/pull/12
+- PR #12: https://github.com/andrew-berezovskyi/Equipment-Monitoring/pull/12
   (злитий вручну; Copilot Review читається на самому PR).
 
 ## Ручна перевірка (API запущено, `<port>` — порт API)

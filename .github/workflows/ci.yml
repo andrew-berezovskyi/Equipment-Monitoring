@@ -5,6 +5,12 @@ on:
     branches: [master]
   pull_request:
   workflow_dispatch:
+    inputs:
+      publish_image:
+        description: Publish to personal GHCR after confirming redistribution rights
+        required: false
+        default: false
+        type: boolean
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -116,16 +122,19 @@ jobs:
         run: docker compose down --volumes
 
   publish:
-    name: Publish image to GHCR
+    name: Publish image to personal GHCR
     runs-on: ubuntu-latest
     timeout-minutes: 15
     needs: [test, image, stack]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.publish_image &&
+      github.repository == 'andrew-berezovskyi/Equipment-Monitoring' &&
+      github.ref == 'refs/heads/master'
     permissions:
       contents: read
       packages: write
     env:
-      IMAGE_NAME: ghcr.io/ta43-2026-team-1-kpi/equipmentmonitoring
+      IMAGE_NAME: ghcr.io/andrew-berezovskyi/equipment-monitoring
     steps:
       - name: Download scanned image
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7

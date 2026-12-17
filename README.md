@@ -2,7 +2,7 @@
 
 English · [Українською](README.uk.md)
 
-[![CI](https://github.com/andrew-berezovskyi/EquipmentMonitoring/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-berezovskyi/EquipmentMonitoring/actions/workflows/ci.yml)
+[![CI](https://github.com/andrew-berezovskyi/Equipment-Monitoring/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-berezovskyi/Equipment-Monitoring/actions/workflows/ci.yml)
 
 EquipmentMonitoring is a university team project for registering equipment, recording measurements, raising threshold warnings, and planning maintenance. The ASP.NET Core Web API uses PostgreSQL at runtime and provides a Swagger UI for exploring its HTTP endpoints.
 
@@ -31,8 +31,8 @@ The solution uses .NET 10, ASP.NET Core, EF Core 10, PostgreSQL 17.2 in Docker C
 Use Git, Docker with Compose v2, and PowerShell for the supplied lab scripts. On Windows the course setup uses Docker Desktop with WSL 2. Run the commands from the repository root.
 
 ```powershell
-git clone https://github.com/andrew-berezovskyi/EquipmentMonitoring.git
-Set-Location .\EquipmentMonitoring
+git clone https://github.com/andrew-berezovskyi/Equipment-Monitoring.git
+Set-Location .\Equipment-Monitoring
 git switch master
 Copy-Item .env.example .env
 ```
@@ -116,14 +116,11 @@ The end-to-end script checks availability, feature behavior, secret handling, da
 
 ## Lab 4 · Course workflow and container image
 
-This was university team work under `ta43-2026-team-1-kpi`. EPC-35 went through Jira, Copilot-assisted implementation and testing, a pull request, review and CI, a manual merge, GHCR publication, and a Jira follow-up. The original [team repository](https://github.com/ta43-2026-team-1-kpi/EquipmentMonitoring) redirects to this repository. Follow [PR #12](https://github.com/andrew-berezovskyi/EquipmentMonitoring/pull/12), its [successful CI run](https://github.com/andrew-berezovskyi/EquipmentMonitoring/actions/runs/47128118458), and the [Lab 4 report](docs/lab4-equipment-by-id.md) for the implementation and coursework record.
+The university team used Jira, code review, CI, and a team GHCR package for EPC-35. See [PR #12](https://github.com/andrew-berezovskyi/Equipment-Monitoring/pull/12), [the historical CI run](https://github.com/andrew-berezovskyi/Equipment-Monitoring/actions/runs/47128118458), and the [Lab 4 report](docs/lab4-equipment-by-id.md) for the coursework record.
 
-The CI workflow publishes the scanned image to the team namespace on successful `master` pushes. Pull requests run checks without publishing an image.
+Pushes to `master` and pull requests run the build, tests, vulnerability scan and end-to-end checks. Publishing is a separate opt-in on a manual CI run for `master` in this personal repository. It targets only `ghcr.io/andrew-berezovskyi/equipment-monitoring` and requires permission to redistribute the container contents. See [personal CI and publishing](docs/personal-ci.md) for details.
 
-```powershell
-docker pull ghcr.io/ta43-2026-team-1-kpi/equipmentmonitoring:latest
-docker pull ghcr.io/ta43-2026-team-1-kpi/equipmentmonitoring:f4946b086b3a74970f95518c2eabee933d2c971d
-```
+The [MIT license](LICENSE.personal-ci.md) applies only to the new personal CI guide. The university team's code and materials retain their existing terms.
 
 ## API endpoints
 
