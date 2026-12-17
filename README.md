@@ -81,19 +81,20 @@ CI builds the solution, runs SQLite and PostgreSQL tests, builds and scans the A
 
 ## Production-style Compose configuration
 
-Generate local secret files and start the production-style overlay. Use a disposable environment for coursework checks.
+Use a disposable Compose project for coursework checks. If a local development stack is already running, take it down from the same checkout using its original project name and Compose files. Omit `-v` to keep its data volumes. A stopped container still reserves its fixed name. After removing the development containers, generate local secrets and start the separate project below.
 
 ```powershell
+docker compose down
 ./scripts/new-secrets.ps1
-docker compose -f docker-compose.yaml -f docker-compose.prod.yaml up -d --build --wait
+docker compose -p equipment-check -f docker-compose.yaml -f docker-compose.prod.yaml up -d --build --wait
 ```
 
-The overlay uses Docker secrets, isolates PostgreSQL on the backend network, and defines service health checks and resource limits. PostgreSQL initializes credentials when it first creates its data volume. Before switching from an existing development stack, stop the original stack and use a separate Compose project and volume. Container names are fixed and concurrent stacks can collide. Keep existing data volumes and back up any data you need.
+The overlay uses Docker secrets, isolates PostgreSQL on the backend network, and defines service health checks and resource limits. PostgreSQL initializes credentials when it first creates its data volume. Keep existing data volumes and back up any data you need.
 
 pgAdmin uses `PGADMIN_DEFAULT_EMAIL` and the password in `secrets/pgadmin_password.txt`; the EquipmentMonitoring server is preconfigured in this mode. Add Grafana and the optional sensor simulator with the monitoring overlay.
 
 ```powershell
-docker compose -f docker-compose.yaml -f docker-compose.prod.yaml -f docker-compose.monitoring.yaml --profile demo up -d --wait
+docker compose -p equipment-check -f docker-compose.yaml -f docker-compose.prod.yaml -f docker-compose.monitoring.yaml --profile demo up -d --wait
 ```
 
 Grafana listens on port 3000 by default (`GRAFANA_PORT`). Log in as `admin` with the password in `secrets/grafana_admin_password.txt`. Its provisioned equipment dashboard uses a read-only database role. The simulator sends measurements through the API.
@@ -101,7 +102,7 @@ Grafana listens on port 3000 by default (`GRAFANA_PORT`). Log in as `admin` with
 The backup service writes to `postgres_backups` daily and retains seven days by default. To take an extra backup of your local test stack, run:
 
 ```powershell
-docker compose -f docker-compose.yaml -f docker-compose.prod.yaml exec backup /bin/sh /scripts/backup.sh --once
+docker compose -p equipment-check -f docker-compose.yaml -f docker-compose.prod.yaml exec backup /bin/sh /scripts/backup.sh --once
 ```
 
 For recovery, follow [the operations guide](docs/operations.md), which covers taking the API offline, selecting and restoring a backup, and restarting the stack. See the [deployment diagram and topology](docs/deployment.md) and [architecture decisions](docs/adr/).
@@ -109,8 +110,8 @@ For recovery, follow [the operations guide](docs/operations.md), which covers ta
 The end-to-end script checks availability, feature behavior, secret handling, database isolation, persistence and recovery. It restarts the stack, so run it only against a disposable test stack.
 
 ```powershell
-./scripts/verify-stack.ps1
-./scripts/verify-stack.ps1 -ComposeFile docker-compose.yaml,docker-compose.prod.yaml,docker-compose.monitoring.yaml -Profile demo
+./scripts/verify-stack.ps1 -ProjectName equipment-check
+./scripts/verify-stack.ps1 -ProjectName equipment-check -ComposeFile docker-compose.yaml,docker-compose.prod.yaml,docker-compose.monitoring.yaml -Profile demo
 ```
 
 ## Lab 4 · Course workflow and container image

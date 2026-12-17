@@ -81,19 +81,20 @@ CI збирає рішення, запускає тести SQLite і PostgreSQL
 
 ## Конфігурація Compose для відпрацювання розгортання
 
-Створіть локальні файли секретів і запустіть стек із конфігурацією `prod`. Лабораторні перевірки виконуйте в тимчасовому тестовому середовищі.
+Для лабораторних перевірок використовуйте тимчасовий проєкт Compose. Якщо локальний стек розробки вже запущено, виконайте `down` з того самого каталогу, з його початковою назвою проєкту й файлами Compose. Пропустіть `-v`, щоб зберегти томи з даними. Зупинений контейнер усе ще резервує свою фіксовану назву. Після видалення контейнерів розробки створіть локальні файли секретів і запустіть окремий проєкт, як показано нижче.
 
 ```powershell
+docker compose down
 ./scripts/new-secrets.ps1
-docker compose -f docker-compose.yaml -f docker-compose.prod.yaml up -d --build --wait
+docker compose -p equipment-check -f docker-compose.yaml -f docker-compose.prod.yaml up -d --build --wait
 ```
 
-Конфігурація використовує Docker secrets, ізолює PostgreSQL у внутрішній мережі й задає перевірки стану та обмеження ресурсів. PostgreSQL установлює облікові дані під час першої ініціалізації тому. Перед переходом із наявного середовища розробки зупиніть початковий стек і використайте окремий проєкт Compose з окремим томом. Фіксовані назви контейнерів можуть конфліктувати під час одночасного запуску стеків. Збережіть наявні томи й створіть резервні копії потрібних даних.
+Конфігурація використовує Docker secrets, ізолює PostgreSQL у внутрішній мережі й задає перевірки стану та обмеження ресурсів. PostgreSQL установлює облікові дані під час першої ініціалізації тому. Збережіть наявні томи й створіть резервні копії потрібних даних.
 
 Для входу в pgAdmin використовуйте `PGADMIN_DEFAULT_EMAIL` і пароль із `secrets/pgadmin_password.txt`. Сервер EquipmentMonitoring у цьому режимі налаштований заздалегідь. Підключіть Grafana й необов’язковий симулятор датчиків додатковим файлом Compose.
 
 ```powershell
-docker compose -f docker-compose.yaml -f docker-compose.prod.yaml -f docker-compose.monitoring.yaml --profile demo up -d --wait
+docker compose -p equipment-check -f docker-compose.yaml -f docker-compose.prod.yaml -f docker-compose.monitoring.yaml --profile demo up -d --wait
 ```
 
 Типовий порт Grafana — 3000 (`GRAFANA_PORT`). Увійдіть як `admin` із паролем із `secrets/grafana_admin_password.txt`. Налаштована панель обладнання читає БД під роллю з доступом лише для читання. Симулятор надсилає вимірювання через API.
@@ -101,7 +102,7 @@ docker compose -f docker-compose.yaml -f docker-compose.prod.yaml -f docker-comp
 За типової конфігурації сервіс резервного копіювання щодня записує копію в `postgres_backups` і зберігає копії за сім днів. Щоб створити додаткову копію в локальному тестовому стеку, виконайте команду.
 
 ```powershell
-docker compose -f docker-compose.yaml -f docker-compose.prod.yaml exec backup /bin/sh /scripts/backup.sh --once
+docker compose -p equipment-check -f docker-compose.yaml -f docker-compose.prod.yaml exec backup /bin/sh /scripts/backup.sh --once
 ```
 
 Для відновлення скористайтеся [інструкцією з експлуатації](docs/operations.md). Вона описує зупинку API, вибір і відновлення копії та повторний запуск стеку. Див. також [схему розгортання й топологію](docs/deployment.md) та [архітектурні рішення](docs/adr/).
@@ -109,8 +110,8 @@ docker compose -f docker-compose.yaml -f docker-compose.prod.yaml exec backup /b
 Наскрізний сценарій перевіряє доступність, роботу функцій, використання секретів, ізоляцію БД, збереження та відновлення даних. Сценарій перезапускає стек, тому виконуйте його лише в тимчасовому тестовому середовищі.
 
 ```powershell
-./scripts/verify-stack.ps1
-./scripts/verify-stack.ps1 -ComposeFile docker-compose.yaml,docker-compose.prod.yaml,docker-compose.monitoring.yaml -Profile demo
+./scripts/verify-stack.ps1 -ProjectName equipment-check
+./scripts/verify-stack.ps1 -ProjectName equipment-check -ComposeFile docker-compose.yaml,docker-compose.prod.yaml,docker-compose.monitoring.yaml -Profile demo
 ```
 
 ## ЛР4 · Навчальний процес і контейнерний образ
